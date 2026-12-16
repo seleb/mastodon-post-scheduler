@@ -6,8 +6,8 @@ const elForm = document.querySelector('#formPost');
 
 function getFields() {
 	const formData = new FormData(elForm);
-	const instance = formData.get('instance');
-	const token = formData.get('token');
+	const instance = formData.get('instance').trim();
+	const token = formData.get('token').trim();
 	let scheduledAt = formData.get('scheduledAt');
 	try {
 		scheduledAt = new Date(scheduledAt).toISOString();
