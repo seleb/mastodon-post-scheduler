@@ -1,3 +1,13 @@
+# [1.5.0](https://github.com/seleb/mastodon-post-scheduler/compare/v1.4.2...v1.5.0) (2026-12-16)
+
+
+### Features
+
+* add `accent-color` ([0054424](https://github.com/seleb/mastodon-post-scheduler/commit/005442424592177a160b855d636da8ba46c12dd0))
+* trim whitespace from url/token ([caede94](https://github.com/seleb/mastodon-post-scheduler/commit/caede941e0fd258fe515409468ace68ddaa5ec23))
+* update "how to" to say "Settings" instead of "Preferences" ([f2c0f78](https://github.com/seleb/mastodon-post-scheduler/commit/f2c0f786e9b61142d84d62de0c0b6bb9e7cba62b))
+* update styles to be more similar to mastodon 5 ([c5f73c9](https://github.com/seleb/mastodon-post-scheduler/commit/c5f73c9f383e996f7f9f09f4cf9059ff2f46f385))
+
 ## [1.4.2](https://github.com/seleb/mastodon-post-scheduler/compare/v1.4.1...v1.4.2) (2025-01-05)
 
 
