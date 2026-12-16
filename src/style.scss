@@ -1,18 +1,16 @@
 :root {
 	color-scheme: light;
 	color: #000;
-	--light-gray: #ccc;
-	--dark-glass: #{fade-out(#000, 0.9)};
-	--extra-dark-glass: #{fade-out(#000, 0.25)};
-	--light-glass: #{fade-out(#fff, 0.7)};
+	--light-gray: rgb(234 231 249);
+	--dark-glass: rgb(7 6 14 / 0.1);
+	--light-glass: rgb(249 247 252 / 0.3);
 
 	@media (prefers-color-scheme: dark) {
 		color-scheme: dark;
 		color: #fff;
-		--light-gray: #333;
-		--dark-glass: #{fade-out(#ccc, 0.8)};
-		--extra-dark-glass: #{fade-out(#fff, 0.25)};
-		--light-glass: #{fade-out(#000, 0.8)};
+		--light-gray: rgb(59 57 75);
+		--dark-glass: rgb(238 235 249 / 0.2);
+		--light-glass: rgb(7 6 14 / 0.2);
 	}
 }
 
@@ -85,7 +83,7 @@ form {
 	}
 
 
-	> .wide {
+	>.wide {
 		grid-column: span 2;
 	}
 
@@ -130,16 +128,16 @@ form {
 	padding: 0;
 	margin: 0;
 
-	> li {
+	>li {
 		display: grid;
-		grid-template-areas: 
+		grid-template-areas:
 			"preview title btn"
 			"preview description btn";
 		grid-template-columns: 2rem 1fr auto;
 		gap: 0 0.5rem;
 		margin-bottom: 0.5rem;
 
-		> * {
+		>* {
 			min-width: 0;
 		}
 
@@ -147,7 +145,9 @@ form {
 			grid-area: title;
 		}
 
-		img,video,audio {
+		img,
+		video,
+		audio {
 			grid-area: preview;
 			display: block;
 			width: 100%;
@@ -170,9 +170,9 @@ form {
 	padding: 0;
 	margin: 0;
 
-	> li {
+	>li {
 		display: grid;
-		grid-template-areas: 
+		grid-template-areas:
 			"visibility time btn"
 			"post post btn"
 			"media media btn";
@@ -181,26 +181,26 @@ form {
 		margin-bottom: 0.5rem;
 		border-bottom: solid 1px var(--dark-glass);
 
-		> * {
+		>* {
 			min-width: 0;
 		}
 
-		> i {
+		>i {
 			grid-area: visibility;
 			font-style: normal;
 		}
 
-		> time {
+		>time {
 			grid-area: time;
 			font-size: 0.9em;
 		}
 
-		> div,
-		> details {
+		>div,
+		>details {
 			grid-area: post;
 		}
 
-		> ul {
+		>ul {
 			margin: 0;
 			padding: 0;
 			list-style: none;
@@ -209,11 +209,11 @@ form {
 			flex-wrap: wrap;
 			gap: 1px;
 
-			> * {
+			>* {
 				flex: 1;
 				background: #000;
 
-				> a {
+				>a {
 					width: 100%;
 					height: 100%;
 					display: flex;
@@ -222,7 +222,9 @@ form {
 				}
 			}
 
-			img,video,audio {
+			img,
+			video,
+			audio {
 				display: block;
 				width: 100%;
 				height: 100%;
