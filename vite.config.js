@@ -1,5 +1,5 @@
 import visualizer from 'rollup-plugin-visualizer';
-import mdPlugin, { Mode } from 'vite-plugin-markdown';
+import { plugin as mdPlugin, Mode } from 'vite-plugin-markdown';
 
 /** @type {() => import('vite').UserConfig} */
 export default ({ command }) => ({
