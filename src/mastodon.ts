@@ -1,9 +1,10 @@
 import { createRestAPIClient } from 'masto';
+import { CreateMediaAttachmentParams } from 'masto/mastodon/rest/v1/media.js';
+import { CreateScheduledStatusParams } from 'masto/mastodon/rest/v1/statuses.js';
 
-/** @type {ReturnType<createRestAPIClient>} */
-let masto;
+let masto: ReturnType<typeof createRestAPIClient>;
 let hash = '';
-async function getClient(url, accessToken) {
+async function getClient(url: string, accessToken: string) {
 	const newHash = `${url}:${accessToken}`;
 	if (masto && hash === newHash) return masto;
 
@@ -15,7 +16,7 @@ async function getClient(url, accessToken) {
 	return masto;
 }
 
-export async function getScheduledPosts(url, accessToken) {
+export async function getScheduledPosts(url: string, accessToken: string) {
 	const client = await getClient(url, accessToken);
 	const statuses = await client.v1.scheduledStatuses.list({
 		limit: 500,
@@ -24,7 +25,21 @@ export async function getScheduledPosts(url, accessToken) {
 	return statuses;
 }
 
-export async function postToot(url, accessToken, { scheduledAt, spoilerText, status, visibility, media, inReplyToId }) {
+export async function postToot(
+	url: string,
+	accessToken: string,
+	{
+		scheduledAt,
+		spoilerText,
+		status,
+		visibility,
+		media,
+		inReplyToId,
+	}: Pick<
+		CreateScheduledStatusParams,
+		'scheduledAt' | 'spoilerText' | 'status' | 'visibility' | 'inReplyToId'
+	> & { scheduledAt: string; media: CreateMediaAttachmentParams[] }
+) {
 	const client = await getClient(url, accessToken);
 
 	let mediaIds;
@@ -62,7 +77,11 @@ export async function postToot(url, accessToken, { scheduledAt, spoilerText, sta
 	console.log('posted', posted);
 }
 
-export async function cancelScheduledPost(url, accessToken, id) {
+export async function cancelScheduledPost(
+	url: string,
+	accessToken: string,
+	id: string
+) {
 	const client = await getClient(url, accessToken);
 
 	const canceled = await client.v1.scheduledStatuses.$select(id).remove();

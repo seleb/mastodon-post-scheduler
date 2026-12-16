@@ -1,14 +1,34 @@
 import { html as htmlReadme } from '../README.md';
-import pkg from '../package.json';
+import pkg from '../package.json' with { type: 'json' };
 import { cancelScheduledPost, getScheduledPosts, postToot } from './mastodon';
 
-const elForm = document.querySelector('#formPost');
+const elForm = document.querySelector<HTMLFormElement>('#formPost');
+const elMedia = document.querySelector<HTMLOListElement>('#listMedia');
+const elFile = document.querySelector<HTMLInputElement>('#media');
+const elAbout = document.querySelector<HTMLDivElement>('#about');
+const elVersion = document.querySelector<HTMLSpanElement>('#version');
+const elScheduledPosts =
+	document.querySelector<HTMLUListElement>('#scheduledPosts');
+const elPreloader = document.querySelector<HTMLDivElement>('#preloader');
+if (
+	!elForm ||
+	!elMedia ||
+	!elFile ||
+	!elAbout ||
+	!elVersion ||
+	!elScheduledPosts ||
+	!elPreloader
+)
+	throw new Error('could not find elements');
+elAbout.innerHTML = htmlReadme;
+elVersion.textContent = pkg.version;
 
-function getFields() {
+const getFields = () => {
 	const formData = new FormData(elForm);
-	const instance = formData.get('instance').trim();
-	const token = formData.get('token').trim();
-	let scheduledAt = formData.get('scheduledAt');
+	const instance = formData.get('instance')?.toString().trim();
+	const token = formData.get('token')?.toString().trim();
+	let scheduledAt: string | null =
+		formData.get('scheduledAt')?.toString() ?? '';
 	try {
 		scheduledAt = new Date(scheduledAt).toISOString();
 	} catch {
@@ -17,11 +37,14 @@ function getFields() {
 	const cw = formData.get('cw');
 	const post = formData.get('post');
 	const visibility = formData.get('visibility');
-	const media = Array.from(elMedia.querySelectorAll('li')).map(i => ({
+	const media = Array.from(elMedia.querySelectorAll('li')).map((i) => ({
 		file: i.file,
-		description: i.querySelector('textarea').value,
+		description: i.querySelector('textarea')?.value,
 	}));
-	const inReplyToId = formData.get('inReplyToId').replace(/(.*\/)?(\d+)$/, '$2');
+	const inReplyToId = formData
+		.get('inReplyToId')
+		?.toString()
+		.replace(/(.*\/)?(\d+)$/, '$2');
 	return {
 		instance,
 		token,
@@ -32,11 +55,9 @@ function getFields() {
 		media,
 		inReplyToId,
 	};
-}
+};
 
-const elScheduledPosts = document.querySelector('#scheduledPosts');
-
-async function onCancel(event) {
+const onCancel = async (event) => {
 	try {
 		const id = event.currentTarget.value;
 		const fields = getFields();
@@ -45,11 +66,13 @@ async function onCancel(event) {
 	} catch (err) {
 		console.error(err);
 		// eslint-disable-next-line no-alert
-		window.alert(`error canceling post: ${err.message} (see console for details)`);
+		window.alert(
+			`error canceling post: ${err.message} (see console for details)`
+		);
 	}
-}
+};
 
-async function updateScheduledPosts() {
+const updateScheduledPosts = async () => {
 	const fields = getFields();
 	if (fields.instance && fields.token) {
 		try {
@@ -64,40 +87,40 @@ async function updateScheduledPosts() {
 			posts.sort((a, b) => a.scheduledAt.localeCompare(b.scheduledAt));
 
 			elScheduledPosts.innerHTML = posts
-				.map(i => {
+				.map((i) => {
 					const date = new Date(i.scheduledAt);
 					return `
 				<li>
 					<i title="${i.params.visibility}">${
-						{
-							public: '🌎',
-							unlisted: '🔓',
-							private: '🔒',
-							direct: '@',
-						}[i.params.visibility]
-					}</i> <time datetime=${date.toISOString()}>${date.toString()}</time>
+	{
+		public: '🌎',
+		unlisted: '🔓',
+		private: '🔒',
+		direct: '@',
+	}[i.params.visibility]
+}</i> <time datetime=${date.toISOString()}>${date.toString()}</time>
 					${i.params.spoilerText ? `<details><summary>${i.params.spoilerText}</summary>${i.params.text}</details>` : `<div>${i.params.text}</div>`}
 					
 					${
-						i.mediaAttachments.length
-							? `<ul>
+	i.mediaAttachments.length
+		? `<ul>
 						${i.mediaAttachments
-							.map(
-								m => `<li>
+		.map(
+			(m) => `<li>
 							<a href="${m.url}" target="_blank" rel="noopener noreferrer">
 								<img loading="lazy" src="${m.previewUrl}" alt="${m.description}" title="${m.description}" />
 							</a>
 						</li>`
-							)
-							.join('\n')}
+		)
+		.join('\n')}
 					</ul>`
-							: ''
-					}
+		: ''
+}
 					<button value=${i.id} type="button">cancel</button>
 				</li>`;
 				})
 				.join('\n');
-			elScheduledPosts.querySelectorAll('button').forEach(b => {
+			elScheduledPosts.querySelectorAll('button').forEach((b) => {
 				b.addEventListener('click', onCancel);
 			});
 		} catch (err) {
@@ -105,11 +128,12 @@ async function updateScheduledPosts() {
 			elScheduledPosts.innerHTML = `<li>error fetching posts: ${err.message} (see console for details)</li>`;
 		}
 	} else {
-		elScheduledPosts.innerHTML = '<li>instance + access token required to fetch posts</li>';
+		elScheduledPosts.innerHTML =
+			'<li>instance + access token required to fetch posts</li>';
 	}
-}
+};
 
-async function schedulePost() {
+const schedulePost = async () => {
 	try {
 		const fields = getFields();
 
@@ -130,12 +154,15 @@ async function schedulePost() {
 	} catch (err) {
 		console.error(err);
 		// eslint-disable-next-line no-alert
-		window.alert(`error scheduling post: ${err.message} (see console for details)`);
+		window.alert(
+			`error scheduling post: ${err.message} (see console for details)`
+		);
 	}
-}
+};
 
-document.querySelector('#formPost').addEventListener('submit', async event => {
+elForm.addEventListener('submit', async (event) => {
 	event.preventDefault();
+	if (!event.submitter) throw new Error('no submitter');
 
 	if (event.submitter.value === 'refresh posts') {
 		// eslint-disable-next-line no-param-reassign
@@ -154,17 +181,12 @@ document.querySelector('#formPost').addEventListener('submit', async event => {
 	}
 });
 
-document.querySelector('#about').innerHTML = htmlReadme;
-document.querySelector('#version').textContent = pkg.version;
-
-const elMedia = document.querySelector('#listMedia');
-const elFile = document.querySelector('#media');
-elFile.addEventListener('change', event => {
-	Array.from(event.currentTarget.files).forEach(i => {
+elFile.addEventListener('change', (event) => {
+	(Array.from(event.currentTarget.files) as File[]).forEach((i) => {
 		const elLi = document.createElement('li');
 		elLi.innerHTML = `<span>${i.name} (${i.type})</span> <div></div> <label>description <textarea></textarea></label> <button type="button">remove</button>`;
 		elLi.file = i;
-		elLi.querySelector('button').addEventListener('click', () => {
+		elLi.querySelector('button')?.addEventListener('click', () => {
 			elLi.remove();
 		});
 		let preview;
@@ -181,10 +203,10 @@ elFile.addEventListener('change', event => {
 			preview = document.createElement('div');
 			preview.textContent = 'no preview available';
 		}
-		elLi.querySelector('div').replaceWith(preview);
+		elLi.querySelector('div')?.replaceWith(preview);
 		elMedia.append(elLi);
 	});
 	elFile.value = null;
 });
 updateScheduledPosts();
-document.querySelector('#preloader').remove();
+elPreloader.remove();

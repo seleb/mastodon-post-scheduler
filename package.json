@@ -9,7 +9,8 @@
 		"start": "vite --port 80",
 		"build": "vite build",
 		"serve": "vite preview",
-		"lint": "eslint \"src/**/*.js\""
+		"lint": "eslint \"**/*.{js,ts}\"",
+		"typecheck": "tsc --skipLibCheck"
 	},
 	"repository": {
 		"type": "git",
@@ -38,15 +39,17 @@
 		]
 	},
 	"devDependencies": {
-		"eslint": "^8.44.0",
+		"@typescript-eslint/eslint-plugin": "^7.18.0",
+		"@typescript-eslint/parser": "^7.18.0",
+		"eslint": "^8.57.1",
 		"eslint-config-airbnb-base": "^15.0.0",
-		"eslint-config-prettier": "^8.8.0",
-		"eslint-plugin-import": "^2.27.5",
-		"eslint-plugin-prettier": "^4.2.1",
+		"eslint-config-airbnb-typescript": "^18.0.0",
+		"eslint-config-prettier": "^10.2.0",
+		"eslint-plugin-import": "^2.32.0",
 		"masto": "^8.0.1",
-		"prettier": "^2.8.8",
 		"rollup-plugin-visualizer": "^7.3.0",
 		"sass": "^1.109.0",
+		"typescript": "^5.9.3",
 		"vite": "^8.4.4",
 		"vite-plugin-markdown": "^2.2.0-2"
 	}

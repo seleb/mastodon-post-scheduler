@@ -1,8 +1,8 @@
 import visualizer from 'rollup-plugin-visualizer';
+import { defineConfig } from 'vite';
 import { plugin as mdPlugin, Mode } from 'vite-plugin-markdown';
 
-/** @type {() => import('vite').UserConfig} */
-export default ({ command }) => ({
+export default defineConfig(({ command }) => ({
 	root: 'src',
 	base: './',
 	build: {
@@ -17,4 +17,4 @@ export default ({ command }) => ({
 			mode: Mode.HTML,
 		}),
 	],
-});
+}));
