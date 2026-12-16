@@ -4,6 +4,7 @@
 	--light-gray: rgb(234 231 249);
 	--dark-glass: rgb(7 6 14 / 0.1);
 	--light-glass: rgb(249 247 252 / 0.3);
+	accent-color: rgb(112 93 214);
 
 	@media (prefers-color-scheme: dark) {
 		color-scheme: dark;
@@ -11,6 +12,7 @@
 		--light-gray: rgb(59 57 75);
 		--dark-glass: rgb(238 235 249 / 0.2);
 		--light-glass: rgb(7 6 14 / 0.2);
+		accent-color: rgb(209 199 255);
 	}
 }
 
