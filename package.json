@@ -43,7 +43,7 @@
 		"eslint-config-prettier": "^8.8.0",
 		"eslint-plugin-import": "^2.27.5",
 		"eslint-plugin-prettier": "^4.2.1",
-		"masto": "^6.8.0",
+		"masto": "^8.0.1",
 		"prettier": "^2.8.8",
 		"rollup-plugin-visualizer": "^7.3.0",
 		"sass": "^1.109.0",
