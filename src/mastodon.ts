@@ -67,7 +67,7 @@ export async function postToot(
 		mediaIds,
 	});
 	const posted = await client.v1.statuses.create({
-		scheduled_at: scheduledAt,
+		scheduledAt,
 		spoilerText,
 		status,
 		visibility,
